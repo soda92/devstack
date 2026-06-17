@@ -101,6 +101,15 @@ function configure_horizon {
     # purpose
     _horizon_config_set $local_settings "" ALLOWED_HOSTS [\"*\"]
 
+    if [[ -n "$HORIZON_CSRF_TRUSTED_ORIGINS" ]]; then
+        local origin list_str=""
+        for origin in ${HORIZON_CSRF_TRUSTED_ORIGINS//,/ }; do
+            list_str+="\"$origin\","
+        done
+        list_str=${list_str%,}
+        _horizon_config_set $local_settings "" CSRF_TRUSTED_ORIGINS "[$list_str]"
+    fi
+
     if [ -f $SSL_BUNDLE_FILE ]; then
         _horizon_config_set $local_settings "" OPENSTACK_SSL_CACERT \"${SSL_BUNDLE_FILE}\"
     fi

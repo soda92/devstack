@@ -111,6 +111,10 @@ CELLSV2_SETUP=${CELLSV2_SETUP:-"superconductor"}
 # Set the root URL for Horizon
 HORIZON_APACHE_ROOT="/dashboard"
 
+# List of trusted origins for CSRF checks in Horizon, e.g., "https://my-domain.com,http://my-domain.com"
+HORIZON_CSRF_TRUSTED_ORIGINS=${HORIZON_CSRF_TRUSTED_ORIGINS:-""}
+
+
 # Whether to use user specific units for running services or global ones.
 USER_UNITS=$(trueorfalse False USER_UNITS)
 if [[ "$USER_UNITS" == "True" ]]; then
